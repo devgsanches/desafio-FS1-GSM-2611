@@ -1,0 +1,12 @@
+{
+	"name": "desafio-fs1-gsm-2611",
+	"private": true,
+	"scripts": {
+		"lint": "biome check",
+		"format": "biome format --write",
+		"check": "biome check --write"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.9"
+	}
+}
