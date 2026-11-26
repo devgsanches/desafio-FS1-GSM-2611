@@ -1,7 +1,9 @@
+name: desafio-FS1-GSM
+
 services:
   postgres:
     image: bitnami/postgresql:latest
-    container_name: desafio-FS1-GSM-db
+    container_name: db-postgres
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -12,6 +14,7 @@ services:
       - postgres-data:/bitnami/postgresql
     networks:
       - desafio-FS1-GSM
+
   rabbitmq:
     image: rabbitmq:3-management
     container_name: rabbitmq
