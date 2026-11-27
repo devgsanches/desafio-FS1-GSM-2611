@@ -1,8 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -13,11 +8,49 @@ datasource db {
 }
 
 model User {
-  id String @id @default(uuid())
-  name String
-
+  id        String   @id @default(uuid())
+  email     String   @unique @db.VarChar(255)
+  password  String   @db.VarChar(255)
   createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("users")
+}
+
+model Court {
+  id      String @id @default(uuid())
+  acronym String @unique @db.VarChar(10)
+  name    String @db.VarChar(255)
+  cases   Case[]
+
+  @@map("courts")
+}
+
+model Case {
+  id              String          @id @default(uuid())
+  number          String          @unique @db.VarChar(20)
+  formattedNumber String          @map("formatted_number") @db.VarChar(30)
+  class           String          @db.VarChar(255)
+  courtId         String          @map("court_id")
+  court           Court           @relation(fields: [courtId], references: [id])
+  communications  Communication[]
+
+  @@index([courtId])
+  @@map("cases")
+}
+
+model Communication {
+  id               BigInt   @id
+  caseId           String   @map("case_id")
+  case             Case     @relation(fields: [caseId], references: [id])
+  judicialBody     String   @map("judicial_body") @db.VarChar(255)
+  availabilityDate DateTime @map("availability_date") @db.Date
+  type             String   @db.VarChar(50)
+  text             String
+  becameFinal      Boolean  @default(false) @map("became_final")
+  recipients       Json // [{ nome, polo }]
+  lawyer           Json? // { nome, numero_oab, uf_oab }
+
+  @@index([availabilityDate(sort: Desc)])
+  @@index([caseId])
+  @@map("communications")
 }
