@@ -27,7 +27,7 @@ model Court {
 
 model Case {
   id              String          @id @default(uuid())
-  number          String          @unique @db.VarChar(20)
+  number          String          @unique @db.Char(20)
   formattedNumber String          @map("formatted_number") @db.VarChar(30)
   class           String          @db.VarChar(255)
   courtId         String          @map("court_id")
@@ -39,18 +39,58 @@ model Case {
 }
 
 model Communication {
-  id               BigInt   @id
-  caseId           String   @map("case_id")
-  case             Case     @relation(fields: [caseId], references: [id])
-  judicialBody     String   @map("judicial_body") @db.VarChar(255)
-  availabilityDate DateTime @map("availability_date") @db.Date
-  type             String   @db.VarChar(50)
+  id               BigInt                @id
+  caseId           String                @map("case_id")
+  case             Case                  @relation(fields: [caseId], references: [id])
+  judicialBody     String                @map("judicial_body") @db.VarChar(255)
+  availabilityDate DateTime              @map("availability_date") @db.Date
+  type             String                @db.VarChar(50)
+  medium           String                @db.Char(1)
+  mediumName       String                @map("medium_name") @db.VarChar(100)
   text             String
-  becameFinal      Boolean  @default(false) @map("became_final")
-  recipients       Json // [{ nome, polo }]
-  lawyer           Json? // { nome, numero_oab, uf_oab }
+  becameFinal      Boolean               @default(false) @map("became_final")
+  recipients       Recipient[]
+  lawyers          CommunicationLawyer[]
 
-  @@index([availabilityDate(sort: Desc)])
+  @@index([availabilityDate(sort: Desc), id(sort: Desc)])
   @@index([caseId])
   @@map("communications")
+}
+
+enum Pole {
+  ACTIVE
+  PASSIVE
+}
+
+model Recipient {
+  id              String        @id @default(uuid())
+  communicationId BigInt        @map("communication_id")
+  communication   Communication @relation(fields: [communicationId], references: [id], onDelete: Cascade)
+  name            String        @db.VarChar(255)
+  pole            Pole
+
+  @@index([communicationId])
+  @@map("recipients")
+}
+
+model Lawyer {
+  id             String                @id @default(uuid())
+  name           String                @db.VarChar(255)
+  oabNumber      String                @map("oab_number") @db.VarChar(20)
+  oabState       String                @map("oab_state") @db.Char(2)
+  communications CommunicationLawyer[]
+
+  @@unique([oabNumber, oabState])
+  @@map("lawyers")
+}
+
+model CommunicationLawyer {
+  communicationId BigInt        @map("communication_id")
+  communication   Communication @relation(fields: [communicationId], references: [id], onDelete: Cascade)
+  lawyerId        String        @map("lawyer_id")
+  lawyer          Lawyer        @relation(fields: [lawyerId], references: [id])
+
+  @@id([communicationId, lawyerId])
+  @@index([lawyerId])
+  @@map("communication_lawyers")
 }
