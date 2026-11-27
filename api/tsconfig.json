@@ -22,8 +22,8 @@
 		"strictBindCallApply": false,
 		"noFallthroughCasesInSwitch": false,
 		"types": [
-			"node"
-			// "vitest/globals",
+			"node",
+			"vitest/globals",
 			// "multer"
 		],
 		"paths": {
