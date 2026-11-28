@@ -42,7 +42,7 @@ export const Navbar = ({ isSidebarOpen, onToggleSidebar }: NavbarProps) => (
 			</Button>
 			<Link
 				href={APP_ROUTES.communications}
-				className="flex items-center gap-2 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary-900"
+				className="hidden items-center gap-2 rounded-xl md:flex outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary-900"
 			>
 				<AppLogo />
 				<SijSlot>

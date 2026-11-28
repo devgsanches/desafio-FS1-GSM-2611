@@ -75,7 +75,7 @@ export const CommunicationFilters = ({
 
 	return (
 		<Card>
-			<search className="flex w-full flex-wrap items-center gap-4 lg:flex-nowrap">
+			<search className="flex w-full flex-col gap-4 lg:flex-row lg:items-center">
 				<SearchField
 					label="Buscar por número do processo"
 					placeholder="Buscar por número do processo"
@@ -87,10 +87,12 @@ export const CommunicationFilters = ({
 							: undefined
 					}
 					onChange={(event) => setCaseNumberInput(event.target.value)}
-					className="min-w-64 flex-1"
+					className="w-full lg:w-auto lg:min-w-64 lg:flex-1"
 				/>
 				<NativeSelect
 					aria-label="Tribunal"
+					wrapperClassName="w-full lg:w-auto"
+					className="w-full"
 					value={selectedCourt}
 					data-placeholder={!selectedCourt}
 					onChange={(event) =>
@@ -118,6 +120,7 @@ export const CommunicationFilters = ({
 					placeholder="Data inicial - Data final"
 					value={dateRange}
 					onChange={changeDateRange}
+					className="w-full lg:w-auto"
 				/>
 			</search>
 		</Card>

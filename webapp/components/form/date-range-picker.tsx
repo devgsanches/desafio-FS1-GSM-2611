@@ -26,6 +26,7 @@ interface DateRangePickerProps {
 	placeholder: string
 	value: DateRange | undefined
 	onChange: (range: DateRange | undefined) => void
+	className?: string
 }
 
 const formatRangeLabel = (range: DateRange | undefined) => {
@@ -40,6 +41,7 @@ export const DateRangePicker = ({
 	placeholder,
 	value,
 	onChange,
+	className,
 }: DateRangePickerProps) => {
 	const [isOpen, setIsOpen] = useState(false)
 	const [draft, setDraft] = useState<DateRange | undefined>(value)
@@ -89,11 +91,14 @@ export const DateRangePicker = ({
 		<Popover open={isOpen} onOpenChange={changeOpen}>
 			<div
 				ref={anchorRef}
-				className="flex h-9 min-h-9 shrink-0 items-center gap-2 overflow-clip rounded-xl border border-input bg-neutral-50 px-3 py-2 transition-colors focus-within:border-ring"
+				className={cn(
+					'flex h-9 min-h-9 shrink-0 items-center gap-2 overflow-clip rounded-xl border border-input bg-neutral-50 px-3 py-2 transition-colors focus-within:border-ring',
+					className,
+				)}
 			>
 				<PopoverTrigger
 					aria-label={rangeLabel ? `${label}: ${rangeLabel}` : label}
-					className="flex cursor-pointer items-center gap-2 outline-none"
+					className="flex flex-1 cursor-pointer items-center gap-2 outline-none"
 				>
 					<span className="flex size-5 shrink-0 items-center justify-center">
 						<Icon name="calendar" />

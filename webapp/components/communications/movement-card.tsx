@@ -20,7 +20,11 @@ export const MovementCard = ({
 	return (
 		<Card>
 			<article className="relative flex w-full flex-col items-start gap-4">
-				<InfoItem icon="calendar-sm" label="Data" className="w-full pr-60">
+				<div className="flex w-full items-start justify-between gap-2 md:absolute md:top-0 md:right-0 md:w-auto md:flex-row-reverse">
+					<SummarizeButton onClick={onSummarize} />
+					{communication.becameFinal && <BecameFinalBadge />}
+				</div>
+				<InfoItem icon="calendar-sm" label="Data" className="w-full md:pr-60">
 					<time dateTime={communication.availabilityDate}>
 						{formatApiDate(communication.availabilityDate)}
 					</time>
@@ -44,10 +48,6 @@ export const MovementCard = ({
 						/>
 					</p>
 				</InfoItem>
-				<div className="absolute top-0 right-0 flex items-start gap-2">
-					{communication.becameFinal && <BecameFinalBadge />}
-					<SummarizeButton onClick={onSummarize} />
-				</div>
 			</article>
 		</Card>
 	)

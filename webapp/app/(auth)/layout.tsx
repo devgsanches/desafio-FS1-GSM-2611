@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { AuthHero } from '@/components/auth/auth-hero'
+import { AuthBrand, AuthHero } from '@/components/auth/auth-hero'
 
 interface AuthLayoutProps {
 	children: ReactNode
@@ -10,10 +10,11 @@ const COPYRIGHT_YEAR = 2026
 
 const AuthLayout = ({ children }: AuthLayoutProps) => {
 	return (
-		<div className="flex min-h-screen w-full items-center bg-background-grey lg:pl-7.25">
+		<div className="flex min-h-screen w-full items-center bg-background-grey lg:py-6 lg:pl-6 xl:py-0 xl:pl-7.25">
 			<AuthHero />
-			<main className="flex flex-1 flex-col items-center justify-center p-6 lg:px-24">
-				<div className="flex w-full max-w-115 flex-col items-center gap-12">
+			<main className="flex flex-1 flex-col items-center justify-center p-6 lg:w-123.75 lg:flex-none xl:w-auto xl:flex-1 xl:px-24">
+				<AuthBrand />
+				<div className="flex w-full flex-col items-center gap-12 lg:max-w-115">
 					{children}
 					<p className="w-full text-center text-body-02 text-text-soft">
 						© {COPYRIGHT_YEAR} • {COMPANY_NAME}

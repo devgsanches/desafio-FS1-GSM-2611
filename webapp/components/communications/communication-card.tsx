@@ -22,8 +22,11 @@ export const CommunicationCard = ({
 	return (
 		<Card className="cursor-pointer transition-shadow hover:shadow-[0_4px_3px_rgba(0,0,0,0.1),0_2px_2px_rgba(0,0,0,0.1)] has-[a:focus-visible]:shadow-[0_4px_3px_rgba(0,0,0,0.1),0_2px_2px_rgba(0,0,0,0.1)] has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-brand-secondary-900">
 			<article className="relative flex w-full flex-col items-start gap-4">
-				<div className="flex w-full items-start gap-4">
-					<InfoItem icon="scale" label="Processo" className="flex-1">
+				<div className="relative z-10 md:absolute md:top-0 md:right-0">
+					<SummarizeButton onClick={onSummarize} />
+				</div>
+				<div className="flex w-full flex-col items-start gap-4 md:flex-row">
+					<InfoItem icon="scale" label="Processo" className="w-full md:flex-1">
 						<Link
 							href={APP_ROUTES.caseDetails(communication.caseNumber)}
 							className="outline-none after:absolute after:-inset-6 after:rounded-xl"
@@ -34,17 +37,25 @@ export const CommunicationCard = ({
 							)}
 						</Link>
 					</InfoItem>
-					<InfoItem icon="calendar-sm" label="Data" className="flex-1">
+					<InfoItem
+						icon="calendar-sm"
+						label="Data"
+						className="w-full md:flex-1"
+					>
 						<time dateTime={communication.availabilityDate}>
 							{formatApiDate(communication.availabilityDate)}
 						</time>
 					</InfoItem>
 				</div>
-				<div className="flex w-full items-start gap-4">
-					<InfoItem icon="gavel" label="Tribunal" className="flex-1">
+				<div className="flex w-full flex-col items-start gap-4 md:flex-row">
+					<InfoItem icon="gavel" label="Tribunal" className="w-full md:flex-1">
 						<p className="line-clamp-3">{communication.court}</p>
 					</InfoItem>
-					<InfoItem icon="info" label="Tipo da comunicação" className="flex-1">
+					<InfoItem
+						icon="info"
+						label="Tipo da comunicação"
+						className="w-full md:flex-1"
+					>
 						<p className="line-clamp-3">{communication.type}</p>
 					</InfoItem>
 				</div>
@@ -63,9 +74,6 @@ export const CommunicationCard = ({
 						{communication.text}
 					</p>
 				</InfoItem>
-				<div className="absolute top-0 right-0 z-10">
-					<SummarizeButton onClick={onSummarize} />
-				</div>
 			</article>
 		</Card>
 	)

@@ -26,12 +26,12 @@ const SkeletonGroup = () => (
 
 const CommunicationCardSkeleton = () => (
 	<Card className="gap-2">
-		<div className="flex w-full items-center justify-between">
+		<div className="flex w-full flex-col gap-2 md:flex-row md:items-center md:justify-between">
 			<div className="flex min-w-px flex-1 flex-col gap-2">
 				<SkeletonBar className="w-65" />
 				<SkeletonBar className="w-full" />
 			</div>
-			<div className="flex min-w-px flex-1 flex-col items-end gap-2">
+			<div className="flex min-w-px flex-1 flex-col gap-2 md:items-end">
 				<SkeletonBar className="w-40" />
 				<SkeletonBar className="w-[207px]" />
 			</div>
@@ -53,9 +53,10 @@ export const CommunicationsSkeleton = () => {
 				<SkeletonBar className="w-154" />
 			</Card>
 			<Card>
-				<div className="flex w-full items-start gap-4">
-					<SkeletonBar className="flex-1" />
-					<SkeletonBar className="w-65" />
+				<div className="flex w-full flex-col gap-4 lg:flex-row lg:items-start">
+					<SkeletonBar className="w-full lg:flex-1" />
+					<SkeletonBar className="w-full lg:w-65" />
+					<SkeletonBar className="w-full lg:hidden" />
 				</div>
 			</Card>
 			{SKELETON_CARD_KEYS.map((key) => (

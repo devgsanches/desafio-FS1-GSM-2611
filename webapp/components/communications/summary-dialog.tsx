@@ -21,7 +21,7 @@ interface SummaryDialogProps {
 export const SummaryDialog = ({ isOpen, onClose }: SummaryDialogProps) => {
 	return (
 		<Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-			<DialogContent className="h-[691px] w-160">
+			<DialogContent className="h-[calc(100dvh-6.375rem)] w-[calc(100vw-3rem)] md:w-160 lg:h-[691px]">
 				<DialogHeader>
 					<DialogTitle>Resumo com IA</DialogTitle>
 					<DialogClose
