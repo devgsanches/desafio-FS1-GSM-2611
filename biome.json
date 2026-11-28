@@ -24,6 +24,18 @@
 			}
 		}
 	},
+	"overrides": [
+		{
+			"includes": ["**/public/**/*.svg"],
+			"linter": {
+				"rules": {
+					"a11y": {
+						"noSvgWithoutTitle": "off"
+					}
+				}
+			}
+		}
+	],
 	"javascript": {
 		"parser": {
 			"unsafeParameterDecoratorsEnabled": true
@@ -31,6 +43,11 @@
 		"formatter": {
 			"quoteStyle": "single",
 			"semicolons": "asNeeded"
+		}
+	},
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
 		}
 	},
 	"assist": {
