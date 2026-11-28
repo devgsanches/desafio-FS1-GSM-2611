@@ -1,0 +1,37 @@
+# CMD + \ = split screen to view response on a side
+@baseUrl = http://localhost:3333
+@authToken = {{authenticate.response.body.access_token}}
+
+###
+
+# Health
+
+# @name healthCheck
+GET {{baseUrl}}
+
+###
+
+# Accounts
+
+# @name createAccount
+POST {{baseUrl}}/v1/account
+Content-Type: application/json
+
+{
+	"name": "John Doe",
+	"email": "johndoe@example.com",
+	"password": "123456"
+}
+
+###
+
+# Sessions
+
+# @name authenticate
+POST {{baseUrl}}/v1/session
+Content-Type: application/json
+
+{
+	"email": "johndoe@example.com",
+	"password": "123456"
+}
