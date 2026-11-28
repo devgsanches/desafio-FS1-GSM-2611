@@ -1,6 +1,6 @@
 # CMD + \ = split screen to view response on a side
 @baseUrl = http://localhost:3333
-@authToken = {{authenticate.response.body.access_token}}
+@authToken = {{authenticate.response.body.accessToken}}
 
 ###
 
@@ -11,27 +11,61 @@ GET {{baseUrl}}
 
 ###
 
-# Accounts
+# Auth
 
 # @name createAccount
-POST {{baseUrl}}/v1/account
+POST {{baseUrl}}/v1/auth/register
 Content-Type: application/json
 
 {
 	"name": "John Doe",
 	"email": "johndoe@example.com",
-	"password": "123456"
+	"password": "12345678"
 }
 
 ###
 
-# Sessions
-
 # @name authenticate
-POST {{baseUrl}}/v1/session
+POST {{baseUrl}}/v1/auth/login
 Content-Type: application/json
 
 {
 	"email": "johndoe@example.com",
-	"password": "123456"
+	"password": "12345678"
 }
+
+###
+
+# Courts
+
+# @name fetchCourts
+GET {{baseUrl}}/v1/tribunais
+Authorization: Bearer {{authToken}}
+
+###
+
+# Communications
+
+# @name fetchCommunications
+GET {{baseUrl}}/v1/comunicacoes?page=1&pageSize=10
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name fetchCommunicationsWithFilters
+GET {{baseUrl}}/v1/comunicacoes?numeroProcesso=5449024-33.2021.8.12.0119&tribunal=TJMS&dataInicio=2025-06-01&dataFim=2025-06-30
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name summarizeCommunication
+POST {{baseUrl}}/v1/comunicacoes/418230120/resumo
+Authorization: Bearer {{authToken}}
+
+###
+
+# Cases
+
+# @name getCaseDetails
+GET {{baseUrl}}/v1/processos/5449024-33.2021.8.12.0119?page=1&pageSize=10
+Authorization: Bearer {{authToken}}
