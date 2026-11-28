@@ -2,6 +2,7 @@
 
 import { isAxiosError } from 'axios'
 import { useState } from 'react'
+import { EmptyState } from '@/components/feedback/empty-state'
 import { StatusMessage } from '@/components/feedback/status-message'
 import { PaginationBar } from '@/components/layout/pagination-bar'
 import { Card } from '@/components/ui/card'
@@ -14,6 +15,7 @@ import {
 import { HTTP_STATUS } from '@/lib/http/http-status'
 import { CommunicationCard } from './communication-card'
 import { CommunicationFilters } from './communication-filters'
+import { CommunicationsSkeleton } from './communications-skeleton'
 import { SummaryDialog } from './summary-dialog'
 
 const getErrorMessage = (error: unknown) =>
@@ -33,12 +35,15 @@ export const CommunicationsView = () => {
 	}
 
 	const renderResults = () => {
-		if (isPending)
-			return <StatusMessage message={COMMUNICATION_MESSAGES.loading} />
-		if (isError)
+		if (isError || !data)
 			return <StatusMessage message={getErrorMessage(error)} isError />
 		if (data.communications.length === 0) {
-			return <StatusMessage message={COMMUNICATION_MESSAGES.empty} />
+			return (
+				<EmptyState
+					title={COMMUNICATION_MESSAGES.empty}
+					description={COMMUNICATION_MESSAGES.emptyDescription}
+				/>
+			)
 		}
 
 		return (
@@ -64,6 +69,8 @@ export const CommunicationsView = () => {
 			</>
 		)
 	}
+
+	if (isPending) return <CommunicationsSkeleton />
 
 	return (
 		<div className="flex w-full flex-col items-start gap-4 p-6">

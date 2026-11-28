@@ -22,6 +22,7 @@ export type IconName =
 	| 'panel-right'
 	| 'scale'
 	| 'search'
+	| 'search-lg'
 	| 'send'
 	| 'sparkles'
 	| 'user'

@@ -21,7 +21,9 @@ export const BECAME_FINAL_TERM = 'transitou em julgado'
 
 export const COMMUNICATION_MESSAGES = {
 	loading: 'Carregando comunicações...',
-	empty: 'Nenhuma comunicação encontrada para os filtros selecionados.',
+	empty: 'Nenhuma comunicação encontrada',
+	emptyDescription:
+		'Não encontramos resultados para os filtros aplicados. Tente ajustar os critérios de busca.',
 	error: 'Não foi possível carregar as comunicações. Tente novamente.',
 	invalidFilters: 'Filtros inválidos. Revise os valores informados.',
 	caseLoading: 'Carregando processo...',
