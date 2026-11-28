@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger'
-import { IsEmail, IsNotEmpty, IsString } from 'class-validator'
+import { IsEmail, IsNotEmpty, IsString, MinLength } from 'class-validator'
 
 export class CreateAccountRequestDTO {
 	@ApiProperty({
@@ -17,9 +17,10 @@ export class CreateAccountRequestDTO {
 	email: string
 
 	@ApiProperty({
-		description: 'User password',
+		description: 'User password (at least 8 characters)',
 	})
 	@IsString()
 	@IsNotEmpty()
+	@MinLength(8)
 	password: string
 }

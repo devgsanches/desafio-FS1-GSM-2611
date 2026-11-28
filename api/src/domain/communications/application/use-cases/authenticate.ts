@@ -13,7 +13,7 @@ interface AuthenticateInput {
 type AuthenticateOutput = Either<
 	WrongCredentialsError,
 	{
-		access_token: string
+		accessToken: string
 	}
 >
 
@@ -49,7 +49,7 @@ export class AuthenticateUseCase {
 		})
 
 		return right({
-			access_token: accessToken,
+			accessToken,
 		})
 	}
 }

@@ -12,7 +12,7 @@ import { AuthenticateRequestDTO } from '@/infra/http/dtos/authenticate.dto'
 
 @Controller({
 	version: '1',
-	path: 'session',
+	path: 'auth/login',
 })
 @Public()
 export class AuthenticateController {
@@ -38,10 +38,10 @@ export class AuthenticateController {
 			}
 		}
 
-		const { access_token } = session.result
+		const { accessToken } = session.result
 
 		return {
-			access_token,
+			accessToken,
 		}
 	}
 }

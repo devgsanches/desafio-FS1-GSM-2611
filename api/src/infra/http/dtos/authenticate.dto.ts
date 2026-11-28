@@ -23,5 +23,5 @@ export class AuthenticateResponseDTO {
 	})
 	@IsJWT()
 	@IsNotEmpty()
-	access_token: string
+	accessToken: string
 }

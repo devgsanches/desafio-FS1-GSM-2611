@@ -1,4 +1,4 @@
-import { left, right, type Either } from './either'
+import { type Either, left, right } from './either'
 
 interface Error {
 	message: string

@@ -14,7 +14,7 @@ import { UserPresenter } from '../presenters/user-presenter'
 
 @Controller({
 	version: '1',
-	path: 'account',
+	path: 'auth/register',
 })
 @Public()
 export class CreateAccountController {
