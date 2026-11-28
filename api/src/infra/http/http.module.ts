@@ -4,6 +4,7 @@ import { CreateAccountUseCase } from '@/domain/communications/application/use-ca
 import { FetchCommunicationsUseCase } from '@/domain/communications/application/use-cases/fetch-communications'
 import { FetchCourtsUseCase } from '@/domain/communications/application/use-cases/fetch-courts'
 import { GetCaseDetailsUseCase } from '@/domain/communications/application/use-cases/get-case-details'
+import { GetUserProfileUseCase } from '@/domain/communications/application/use-cases/get-user-profile'
 import { SummarizeCommunicationUseCase } from '@/domain/communications/application/use-cases/summarize-communication'
 import { CryptographyModule } from '../cryptography/cryptography.module'
 import { DatabaseModule } from '../database/database.module'
@@ -13,6 +14,7 @@ import { CreateAccountController } from './controllers/create-account.controller
 import { FetchCommunicationsController } from './controllers/fetch-communications.controller'
 import { FetchCourtsController } from './controllers/fetch-courts.controller'
 import { GetCaseDetailsController } from './controllers/get-case-details.controller'
+import { GetUserProfileController } from './controllers/get-user-profile.controller'
 import { HealthCheckController } from './controllers/health-check.controller'
 import { SummarizeCommunicationController } from './controllers/summarize-communication.controller'
 
@@ -22,6 +24,7 @@ import { SummarizeCommunicationController } from './controllers/summarize-commun
 		HealthCheckController,
 		CreateAccountController,
 		AuthenticateController,
+		GetUserProfileController,
 		FetchCourtsController,
 		FetchCommunicationsController,
 		GetCaseDetailsController,
@@ -30,6 +33,7 @@ import { SummarizeCommunicationController } from './controllers/summarize-commun
 	providers: [
 		CreateAccountUseCase,
 		AuthenticateUseCase,
+		GetUserProfileUseCase,
 		FetchCourtsUseCase,
 		FetchCommunicationsUseCase,
 		GetCaseDetailsUseCase,
