@@ -51,7 +51,7 @@ Status: `400` para dados inválidos (incluindo `dataInicio > dataFim` e parâmet
 
 ## Decisões técnicas
 
-- **Clean Architecture + DDD**, no mesmo padrão do projeto [gestao-condominial-api](https://github.com/devgsanches/gestao-condominial-api):
+- **Clean Architecture + DDD**
   - O domínio (`src/domain/communications`) tem entidades (`Court`, `Case`, `Communication`), value objects de leitura (`CommunicationDetails`, `CaseWithCourt`, `CaseNumber`), repositórios abstratos e use cases retornando `Either`.
   - A infra (`src/infra`) implementa os repositórios com Prisma (mappers e `include` tipado), além de controllers, DTOs (class-validator) e presenters.
 - **Número CNJ**: o value object `CaseNumber` normaliza o número para 20 dígitos, que é como ele fica salvo em `cases.number`. Por isso o filtro aceita o número com ou sem máscara.
