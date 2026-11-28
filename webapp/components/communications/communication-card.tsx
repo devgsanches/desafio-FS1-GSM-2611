@@ -20,13 +20,13 @@ export const CommunicationCard = ({
 	onSummarize,
 }: CommunicationCardProps) => {
 	return (
-		<Card>
+		<Card className="cursor-pointer transition-shadow hover:shadow-[0_4px_3px_rgba(0,0,0,0.1),0_2px_2px_rgba(0,0,0,0.1)] has-[a:focus-visible]:shadow-[0_4px_3px_rgba(0,0,0,0.1),0_2px_2px_rgba(0,0,0,0.1)] has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-brand-secondary-900">
 			<article className="relative flex w-full flex-col items-start gap-4">
 				<div className="flex w-full items-start gap-4">
 					<InfoItem icon="scale" label="Processo" className="flex-1">
 						<Link
 							href={APP_ROUTES.caseDetails(communication.caseNumber)}
-							className="rounded-sm outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand-secondary-900"
+							className="outline-none after:absolute after:-inset-6 after:rounded-xl"
 						>
 							{formatCaseTitle(
 								communication.formattedCaseNumber,
@@ -63,7 +63,7 @@ export const CommunicationCard = ({
 						{communication.text}
 					</p>
 				</InfoItem>
-				<div className="absolute top-0 right-0">
+				<div className="absolute top-0 right-0 z-10">
 					<SummarizeButton onClick={onSummarize} />
 				</div>
 			</article>
