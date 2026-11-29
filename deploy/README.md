@@ -76,5 +76,3 @@ docker compose -f docker-compose.prod.yml up -d --no-deps api
 docker compose -f docker-compose.prod.yml exec postgres \
   sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' > backup.sql
 ```
-
-Para rollback da API com migration nova, a migration já aplicada continua no banco; garanta que a versão anterior seja compatível com o schema.
