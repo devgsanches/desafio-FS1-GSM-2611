@@ -1,0 +1,100 @@
+name: Webapp
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'webapp/**'
+      - '.github/workflows/webapp.yml'
+
+concurrency:
+  group: deploy-webapp
+  cancel-in-progress: false
+
+env:
+  IMAGE: sanches3g/webapp-gestao-condominial
+
+jobs:
+  build-and-push:
+    name: 'Build and Push'
+    # runner arm64 nativo: builda a imagem para o EC2 Graviton sem QEMU
+    runs-on: ubuntu-24.04-arm
+    defaults:
+      run:
+        working-directory: webapp
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Setup pnpm
+      uses: pnpm/action-setup@v4
+      with:
+        version: 10.23.0
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: 24
+        cache: 'pnpm'
+        cache-dependency-path: 'webapp/pnpm-lock.yaml'
+
+    - name: Install dependencies
+      run: pnpm install --frozen-lockfile
+
+    - name: Generate Next.js types
+      run: pnpm exec next typegen
+
+    - name: Run TS linting checks
+      run: pnpm exec tsc --noEmit
+
+    - name: Generate tag
+      id: tag
+      run: echo "tag=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v3
+
+    - name: Login to Docker Hub
+      uses: docker/login-action@v4
+      with:
+        username: ${{ secrets.DOCKERHUB_USERNAME }}
+        password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+    - name: Build and push
+      uses: docker/build-push-action@v7
+      with:
+        context: ./webapp
+        push: true
+        platforms: linux/arm64
+        cache-from: type=gha,scope=webapp
+        cache-to: type=gha,scope=webapp,mode=max
+        tags: |
+          ${{ env.IMAGE }}:${{ steps.tag.outputs.tag }}
+          ${{ env.IMAGE }}:latest
+
+  deploy:
+    name: 'Deploy to EC2'
+    needs: build-and-push
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Pull and restart webapp
+      uses: appleboy/ssh-action@v1
+      env:
+        TAG: ${{ needs.build-and-push.outputs.tag }}
+      with:
+        host: ${{ secrets.EC2_HOST }}
+        username: ${{ secrets.EC2_USER }}
+        key: ${{ secrets.EC2_SSH_KEY }}
+        envs: TAG
+        script: |
+          set -e
+          cd ~/app
+          sed -i "s/^WEB_TAG=.*/WEB_TAG=${TAG}/" .env
+          docker compose -f docker-compose.prod.yml pull webapp
+          docker compose -f docker-compose.prod.yml up -d --no-deps webapp
+          docker image prune -f

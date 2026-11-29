@@ -49,6 +49,10 @@ A ordem é da comunicação mais recente para a mais antiga (`availabilityDate d
 
 Status: `400` para dados inválidos (incluindo `dataInicio > dataFim` e parâmetros desconhecidos), `401` sem token, com token inválido ou com login errado, `404` para processo ou comunicação inexistente, e `409` para e-mail já cadastrado.
 
+## Deploy
+
+Produção roda em um EC2 arm64 com docker-compose (Postgres, API, webapp e Caddy), com deploy automático pelo GitHub Actions. Veja [deploy/README.md](deploy/README.md).
+
 ## Decisões técnicas
 
 - **Clean Architecture + DDD**

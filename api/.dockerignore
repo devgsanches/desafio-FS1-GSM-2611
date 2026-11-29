@@ -1,0 +1,15 @@
+node_modules
+dist
+generated
+coverage
+.git
+.github
+.env
+.env.*
+*.log
+*.md
+test
+client.http
+docker-compose.yaml
+Dockerfile
+.dockerignore
