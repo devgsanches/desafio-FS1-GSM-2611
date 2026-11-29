@@ -49,6 +49,28 @@ A ordem é da comunicação mais recente para a mais antiga (`availabilityDate d
 
 Status: `400` para dados inválidos (incluindo `dataInicio > dataFim` e parâmetros desconhecidos), `401` sem token, com token inválido ou com login errado, `404` para processo ou comunicação inexistente, e `409` para e-mail já cadastrado.
 
+### Webapp (`webapp/`)
+
+Com a API rodando:
+
+```bash
+cd webapp
+cp .env.example .env            # API_URL=http://localhost:3333
+pnpm install
+pnpm start:dev                  # http://localhost:3000
+```
+
+Acesse `/sign-up` para criar uma conta, ou `/sign-in` se já tiver uma. Sem sessão, as rotas do app redirecionam para o login; com sessão, `/sign-in` e `/sign-up` redirecionam para a home.
+
+O `API_URL` é validado na inicialização (`lib/env.ts`): se estiver ausente ou não for uma URL, o app não sobe. Ele é usado apenas no servidor, então o navegador nunca fala direto com a API.
+
+Build de produção:
+
+```bash
+pnpm build
+pnpm start                      # http://localhost:3000
+```
+
 ## Deploy
 
 Produção roda em um EC2 arm64 com docker-compose (Postgres, API, webapp e Caddy), com deploy automático pelo GitHub Actions. Veja [deploy/README.md](deploy/README.md).
