@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  IMAGE: sanches3g/webapp-gestao-condominial
+  IMAGE: sanches3g/desafio-fs1-webapp
 
 jobs:
   build-and-push:

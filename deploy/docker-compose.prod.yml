@@ -1,4 +1,4 @@
-name: gestao-condominial
+name: desafio-fs1
 
 x-api-env: &api-env
   DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
@@ -26,7 +26,7 @@ services:
       retries: 10
 
   migrate:
-    image: ${DOCKERHUB_USER:-sanches3g}/api-gestao-condominial:migrate-${API_TAG:-latest}
+    image: ${DOCKERHUB_USER:-sanches3g}/desafio-fs1-api:migrate-${API_TAG:-latest}
     restart: 'no'
     environment: *api-env
     depends_on:
@@ -34,7 +34,7 @@ services:
         condition: service_healthy
 
   api:
-    image: ${DOCKERHUB_USER:-sanches3g}/api-gestao-condominial:${API_TAG:-latest}
+    image: ${DOCKERHUB_USER:-sanches3g}/desafio-fs1-api:${API_TAG:-latest}
     restart: unless-stopped
     environment:
       <<: *api-env
@@ -44,7 +44,7 @@ services:
         condition: service_completed_successfully
 
   webapp:
-    image: ${DOCKERHUB_USER:-sanches3g}/webapp-gestao-condominial:${WEB_TAG:-latest}
+    image: ${DOCKERHUB_USER:-sanches3g}/desafio-fs1-webapp:${WEB_TAG:-latest}
     restart: unless-stopped
     environment:
       API_URL: http://api:3333

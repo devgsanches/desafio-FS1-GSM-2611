@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  IMAGE: sanches3g/api-gestao-condominial
+  IMAGE: sanches3g/desafio-fs1-api
 
 jobs:
   build-and-push:
