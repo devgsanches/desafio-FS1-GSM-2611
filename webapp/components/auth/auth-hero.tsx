@@ -2,7 +2,7 @@ import Image from 'next/image'
 
 const LOGO_SOURCE_WIDTH = 2397
 const LOGO_SOURCE_HEIGHT = 400
-const HERO_IMAGE_SIZES = '(min-width: 1280px) 685px, 50vw'
+const HERO_IMAGE_SIZES = '(min-width: 1280px) 53vw, 50vw'
 const TAGLINE = 'Antecipe honorários advocatícios com a JusCash'
 
 const LOGO_SOURCES = {
@@ -44,7 +44,7 @@ export const AuthBrand = () => {
 
 export const AuthHero = () => {
 	return (
-		<aside className="relative hidden shrink-0 overflow-clip rounded-2xl lg:block lg:h-[calc(100dvh-3rem)] lg:flex-1 xl:h-181.5 xl:w-171.25 xl:flex-none">
+		<aside className="relative hidden shrink-0 overflow-clip rounded-2xl lg:block lg:h-[calc(100dvh-3rem)] lg:flex-1 xl:h-auto xl:w-full">
 			<Image
 				src="/images/auth-background.jpg"
 				alt=""

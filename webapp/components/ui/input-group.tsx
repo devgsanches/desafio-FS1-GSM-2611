@@ -19,7 +19,7 @@ const InputGroup = ({
 			data-slot="input-group"
 			data-invalid={isInvalid}
 			className={cn(
-				'flex h-9 min-h-9 w-full items-center gap-2 overflow-clip rounded-xl border border-input bg-neutral-50 px-3 py-2 transition-colors focus-within:border-ring data-[invalid=true]:border-destructive data-[invalid=true]:focus-within:border-destructive',
+				'flex h-9 min-h-9 w-full items-center gap-2 overflow-clip rounded-xl border border-input bg-neutral-50 px-2.75 py-2 transition-colors focus-within:border-ring data-[invalid=true]:border-destructive data-[invalid=true]:focus-within:border-destructive',
 				className,
 			)}
 			{...props}
