@@ -204,10 +204,36 @@ Bom dia! Desde cerca das 8h, parte dos clientes não consegue ver a lista de com
 Escopo bem desenhado, e o `listarPorPeriodo` com Prisma é a direção certa. Uma boa prática: inclua testes (401, CPF malicioso, erro ≠ vazio). `@ApiTags` sozinho não documenta nada no Swagger.
 
 ## P5 — Integração externa instável ·  até 150 palavras
+ 
+**Diagnóstico:** a conta não fecha: 20.000 ÷ 100/min = 200 min, e a janela tem 60. Os 429 e timeouts vêm de disparar tudo em paralelo, sem limite, e recomeçar do zero refaz chamada que já deu certo. No webhook falta checar a ordem: o último a chegar sobrescreve, mesmo sendo o mais antigo.
+ 
+**Solução (por prioridade):**
+1. **Webhook primeiro**, porque corrompe dado: gravar o evento com id único (não processar duas vezes) e só atualizar o status se `ocorrido_em` for maior que o último aplicado.
+2. **Job em fila** a cerca de 80/min, respeitando `Retry-After`.
+3. **Tabela de controle** por processo (pendente/ok/erro): se cair, retoma só o que falta.
 
 ## P6 — Consulta lenta · até 150 palavras + SQL
-
+ 
+**Diagnóstico.** A: `regexp_replace` sobre a coluna impede o uso do índice. B: `OFFSET 40000` obriga ordenar a tabela inteira, com spill de 1 GB em disco (3,4 s). C: `count(*)` exato varre a tabela a cada página (1,9 s).
+ 
 ```sql
+-- A
+CREATE INDEX CONCURRENTLY comunicacao_proc_digitos_idx
+  ON comunicacao (regexp_replace(numero_processo, '\D', '', 'g'), data_disponibilizacao DESC);
+-- a consulta A permanece igual (mesma expressão no WHERE)
+ 
+-- B
+CREATE INDEX CONCURRENTLY comunicacao_data_id_idx
+  ON comunicacao (data_disponibilizacao DESC, id DESC);
+ 
+SELECT c.id, c.numero_processo, c.data_disponibilizacao, c.tipo, c.conteudo
+FROM comunicacao c
+WHERE (c.data_disponibilizacao, c.id) < ($1, $2)   -- cursor da última linha da página anterior
+ORDER BY c.data_disponibilizacao DESC, c.id DESC
+LIMIT 20;
+ 
+-- C (sem filtro: estimativa; com filtro: a consulta C original, agora via índice de A)
+SELECT reltuples::bigint FROM pg_class WHERE relname = 'comunicacao';
 ```
 
 ## P7 — Dados sensíveis e IA ·  até 150 palavras
