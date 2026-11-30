@@ -1,215 +1,225 @@
 {
-	"clientes": [
-		{
-			"cpf": "44771278202",
-			"nome": "Amélia Mascarenhas Macedo"
-		},
-		{
-			"cpf": "26197306948",
-			"nome": "Paula Silva Santos"
-		},
-		{
-			"cpf": "79893557283",
-			"nome": "Carlos Pereira"
-		},
-		{
-			"cpf": "17777786890",
-			"nome": "Rafael Gomes"
-		},
-		{
-			"cpf": "15184715606",
-			"nome": "Beatriz Rocha"
-		}
-	],
-	"processos": [
-		{
-			"numero_cnj": "89906097220218260375",
-			"tribunal_sigla": "TJSP",
-			"classe": "Procedimento comum"
-		},
-		{
-			"numero_cnj": "97775615820218190520",
-			"tribunal_sigla": "TJRJ",
-			"classe": "Cumprimento de sentença"
-		},
-		{
-			"numero_cnj": "36020383720218130089",
-			"tribunal_sigla": "TJMG",
-			"classe": "Execução de título extrajudicial"
-		},
-		{
-			"numero_cnj": "40376561720214030565",
-			"tribunal_sigla": "TRF3",
-			"classe": "Cumprimento de sentença contra a Fazenda Pública"
-		},
-		{
-			"numero_cnj": "71222519020215020580",
-			"tribunal_sigla": "TRT2",
-			"classe": "Ação trabalhista - rito ordinário"
-		}
-	],
-	"negocios": [
-		{
-			"legado_id": 1001,
-			"numero_cnj": "89906097220218260375",
-			"cpf": "44771278202",
-			"valor_bruto_centavos": 1500000,
-			"desagio_percentual": 30.0,
-			"status": "CONCLUIDO",
-			"data_compra": "2025-08-15",
-			"avisos": []
-		},
-		{
-			"legado_id": 1002,
-			"numero_cnj": "89906097220218260375",
-			"cpf": "26197306948",
-			"valor_bruto_centavos": 1500000,
-			"desagio_percentual": 25.0,
-			"status": "EM_ANDAMENTO",
-			"data_compra": "2025-09-02",
-			"avisos": ["valor '15.000' sem vírgula lido como milhar pt-BR"]
-		},
-		{
-			"legado_id": 1003,
-			"numero_cnj": "97775615820218190520",
-			"cpf": "44771278202",
-			"valor_bruto_centavos": 123450,
-			"desagio_percentual": 30.0,
-			"status": "CONCLUIDO",
-			"data_compra": "2025-08-15",
-			"avisos": ["deságio '0,3' lido como fração (30.0%)"]
-		},
-		{
-			"legado_id": 1005,
-			"numero_cnj": "36020383720218130089",
-			"cpf": "79893557283",
-			"valor_bruto_centavos": 4230010,
-			"desagio_percentual": 35.0,
-			"status": "EM_ANDAMENTO",
-			"data_compra": "2025-07-30",
-			"avisos": ["tribunal 'TJXX' desconhecido; usado o do CNJ (TJMG)"]
-		},
-		{
-			"legado_id": 1007,
-			"numero_cnj": "40376561720214030565",
-			"cpf": "26197306948",
-			"valor_bruto_centavos": 250000,
-			"desagio_percentual": 30.0,
-			"status": "CANCELADO",
-			"data_compra": null,
-			"avisos": ["data_compra zero do MySQL -> NULL"]
-		},
-		{
-			"legado_id": 1008,
-			"numero_cnj": "71222519020215020580",
-			"cpf": "17777786890",
-			"valor_bruto_centavos": null,
-			"desagio_percentual": 15.0,
-			"status": "PERDIDO",
-			"data_compra": null,
-			"avisos": ["data_compra inexistente '31/02/2025' -> NULL"]
-		},
-		{
-			"legado_id": 1010,
-			"numero_cnj": "89906097220218260375",
-			"cpf": "44771278202",
-			"valor_bruto_centavos": 1500000,
-			"desagio_percentual": 30.0,
-			"status": "CONCLUIDO",
-			"data_compra": "2025-08-15",
-			"avisos": [
-				"possível duplicata do negócio 1001 (mesmos processo, cliente, valor, deságio, status e data); migrado pela regra 1 linha = 1 negócio"
-			]
-		},
-		{
-			"legado_id": 1011,
-			"numero_cnj": "97775615820218190520",
-			"cpf": "15184715606",
-			"valor_bruto_centavos": 475000,
-			"desagio_percentual": 30.5,
-			"status": "EM_ANDAMENTO",
-			"data_compra": "2025-09-05",
-			"avisos": []
-		},
-		{
-			"legado_id": 1012,
-			"numero_cnj": "36020383720218130089",
-			"cpf": "79893557283",
-			"valor_bruto_centavos": 1200000,
-			"desagio_percentual": 30.0,
-			"status": "EM_ANDAMENTO",
-			"data_compra": "2025-09-15",
-			"avisos": []
-		}
-	],
-	"rejeitados": [
-		{
-			"legado_id": "1004",
-			"motivo": "processo inválido (não tem 20 dígitos CNJ): 'ver anexo'",
-			"linha_original": {
-				"id": "1004",
-				"processo": "ver anexo",
-				"tribunal": "TJSP",
-				"classe": "Procedimento comum",
-				"cliente_nome": "João Oliveira",
-				"cliente_cpf": "523.938.499-12",
-				"valor_bruto": "R$ 8.000,00",
-				"desagio": "20%",
-				"status": "Em andamento",
-				"data_compra": "01/09/2025",
-				"atualizado_em": "2025-09-01 12:00:00"
-			}
-		},
-		{
-			"legado_id": "1006",
-			"motivo": "CPF inválido: '111.111.111-11'",
-			"linha_original": {
-				"id": "1006",
-				"processo": "7275368-97.2022.8.16.0072",
-				"tribunal": "TJPR",
-				"classe": "Procedimento comum",
-				"cliente_nome": "Mariana Costa",
-				"cliente_cpf": "111.111.111-11",
-				"valor_bruto": "R$ 9.999,99",
-				"desagio": "30%",
-				"status": "Perdida",
-				"data_compra": "10/07/2025",
-				"atualizado_em": "2025-07-11 10:00:00"
-			}
-		},
-		{
-			"legado_id": "1009",
-			"motivo": "status sem de-para: 'Aguardando assistente'",
-			"linha_original": {
-				"id": "1009",
-				"processo": "2077053-36.2021.8.12.0597",
-				"tribunal": "TJMS",
-				"classe": "Cumprimento de sentença",
-				"cliente_nome": "João Oliveira",
-				"cliente_cpf": "523.938.499-12",
-				"valor_bruto": "R$ 31.000,00",
-				"desagio": "28%",
-				"status": "Aguardando assistente",
-				"data_compra": "2025-08-28",
-				"atualizado_em": "2025-08-29 16:20:00"
-			}
-		},
-		{
-			"legado_id": "1013",
-			"motivo": "processo inválido (não tem 20 dígitos CNJ): '0001234-56.2021.8.26'",
-			"linha_original": {
-				"id": "1013",
-				"processo": "0001234-56.2021.8.26",
-				"tribunal": "TJSP",
-				"classe": "Procedimento comum",
-				"cliente_nome": "Rafael Gomes",
-				"cliente_cpf": "177.777.868-90",
-				"valor_bruto": "R$ 5.000,00",
-				"desagio": "30%",
-				"status": "Em andamento",
-				"data_compra": "2025-09-20",
-				"atualizado_em": "2025-09-20 10:00:00"
-			}
-		}
-	]
+  "clientes": [
+    {
+      "cpf": "44771278202",
+      "nome": "Amélia Mascarenhas Macedo"
+    },
+    {
+      "cpf": "26197306948",
+      "nome": "Paula Silva Santos"
+    },
+    {
+      "cpf": "79893557283",
+      "nome": "Carlos Pereira"
+    },
+    {
+      "cpf": "17777786890",
+      "nome": "Rafael Gomes"
+    },
+    {
+      "cpf": "15184715606",
+      "nome": "Beatriz Rocha"
+    }
+  ],
+  "processos": [
+    {
+      "numero_cnj": "89906097220218260375",
+      "tribunal_sigla": "TJSP",
+      "classe": "Procedimento comum"
+    },
+    {
+      "numero_cnj": "97775615820218190520",
+      "tribunal_sigla": "TJRJ",
+      "classe": "Cumprimento de sentença"
+    },
+    {
+      "numero_cnj": "36020383720218130089",
+      "tribunal_sigla": "TJMG",
+      "classe": "Execução de título extrajudicial"
+    },
+    {
+      "numero_cnj": "40376561720214030565",
+      "tribunal_sigla": "TRF3",
+      "classe": "Cumprimento de sentença contra a Fazenda Pública"
+    },
+    {
+      "numero_cnj": "71222519020215020580",
+      "tribunal_sigla": "TRT2",
+      "classe": "Ação trabalhista - rito ordinário"
+    }
+  ],
+  "negocios": [
+    {
+      "legado_id": 1001,
+      "numero_cnj": "89906097220218260375",
+      "cpf": "44771278202",
+      "valor_bruto_centavos": 1500000,
+      "desagio_percentual": 30.0,
+      "status": "CONCLUIDO",
+      "data_compra": "2025-08-15",
+      "avisos": []
+    },
+    {
+      "legado_id": 1002,
+      "numero_cnj": "89906097220218260375",
+      "cpf": "26197306948",
+      "valor_bruto_centavos": 1500000,
+      "desagio_percentual": 25.0,
+      "status": "EM_ANDAMENTO",
+      "data_compra": "2025-09-02",
+      "avisos": [
+        "valor '15.000' sem vírgula lido como milhar pt-BR"
+      ]
+    },
+    {
+      "legado_id": 1003,
+      "numero_cnj": "97775615820218190520",
+      "cpf": "44771278202",
+      "valor_bruto_centavos": 123450,
+      "desagio_percentual": 30.0,
+      "status": "CONCLUIDO",
+      "data_compra": "2025-08-15",
+      "avisos": [
+        "deságio '0,3' lido como fração (30.0%)"
+      ]
+    },
+    {
+      "legado_id": 1005,
+      "numero_cnj": "36020383720218130089",
+      "cpf": "79893557283",
+      "valor_bruto_centavos": 4230010,
+      "desagio_percentual": 35.0,
+      "status": "EM_ANDAMENTO",
+      "data_compra": "2025-07-30",
+      "avisos": [
+        "tribunal 'TJXX' desconhecido; usado o do CNJ (TJMG)"
+      ]
+    },
+    {
+      "legado_id": 1007,
+      "numero_cnj": "40376561720214030565",
+      "cpf": "26197306948",
+      "valor_bruto_centavos": 250000,
+      "desagio_percentual": 30.0,
+      "status": "CANCELADO",
+      "data_compra": null,
+      "avisos": [
+        "data_compra zero do MySQL -> NULL"
+      ]
+    },
+    {
+      "legado_id": 1008,
+      "numero_cnj": "71222519020215020580",
+      "cpf": "17777786890",
+      "valor_bruto_centavos": null,
+      "desagio_percentual": 15.0,
+      "status": "PERDIDO",
+      "data_compra": null,
+      "avisos": [
+        "data_compra inexistente '31/02/2025' -> NULL"
+      ]
+    },
+    {
+      "legado_id": 1010,
+      "numero_cnj": "89906097220218260375",
+      "cpf": "44771278202",
+      "valor_bruto_centavos": 1500000,
+      "desagio_percentual": 30.0,
+      "status": "CONCLUIDO",
+      "data_compra": "2025-08-15",
+      "avisos": [
+        "possível duplicata do negócio 1001 (mesmos processo, cliente, valor, deságio, status e data); migrado pela regra 1 linha = 1 negócio"
+      ]
+    },
+    {
+      "legado_id": 1011,
+      "numero_cnj": "97775615820218190520",
+      "cpf": "15184715606",
+      "valor_bruto_centavos": 475000,
+      "desagio_percentual": 30.5,
+      "status": "EM_ANDAMENTO",
+      "data_compra": "2025-09-05",
+      "avisos": []
+    },
+    {
+      "legado_id": 1012,
+      "numero_cnj": "36020383720218130089",
+      "cpf": "79893557283",
+      "valor_bruto_centavos": 1200000,
+      "desagio_percentual": 30.0,
+      "status": "EM_ANDAMENTO",
+      "data_compra": "2025-09-15",
+      "avisos": []
+    }
+  ],
+  "rejeitados": [
+    {
+      "legado_id": "1004",
+      "motivo": "processo inválido (não tem 20 dígitos CNJ): 'ver anexo'",
+      "linha_original": {
+        "id": "1004",
+        "processo": "ver anexo",
+        "tribunal": "TJSP",
+        "classe": "Procedimento comum",
+        "cliente_nome": "João Oliveira",
+        "cliente_cpf": "523.938.499-12",
+        "valor_bruto": "R$ 8.000,00",
+        "desagio": "20%",
+        "status": "Em andamento",
+        "data_compra": "01/09/2025",
+        "atualizado_em": "2025-09-01 12:00:00"
+      }
+    },
+    {
+      "legado_id": "1006",
+      "motivo": "CPF inválido: '111.111.111-11'",
+      "linha_original": {
+        "id": "1006",
+        "processo": "7275368-97.2022.8.16.0072",
+        "tribunal": "TJPR",
+        "classe": "Procedimento comum",
+        "cliente_nome": "Mariana Costa",
+        "cliente_cpf": "111.111.111-11",
+        "valor_bruto": "R$ 9.999,99",
+        "desagio": "30%",
+        "status": "Perdida",
+        "data_compra": "10/07/2025",
+        "atualizado_em": "2025-07-11 10:00:00"
+      }
+    },
+    {
+      "legado_id": "1009",
+      "motivo": "status sem de-para: 'Aguardando assistente'",
+      "linha_original": {
+        "id": "1009",
+        "processo": "2077053-36.2021.8.12.0597",
+        "tribunal": "TJMS",
+        "classe": "Cumprimento de sentença",
+        "cliente_nome": "João Oliveira",
+        "cliente_cpf": "523.938.499-12",
+        "valor_bruto": "R$ 31.000,00",
+        "desagio": "28%",
+        "status": "Aguardando assistente",
+        "data_compra": "2025-08-28",
+        "atualizado_em": "2025-08-29 16:20:00"
+      }
+    },
+    {
+      "legado_id": "1013",
+      "motivo": "processo inválido (não tem 20 dígitos CNJ): '0001234-56.2021.8.26'",
+      "linha_original": {
+        "id": "1013",
+        "processo": "0001234-56.2021.8.26",
+        "tribunal": "TJSP",
+        "classe": "Procedimento comum",
+        "cliente_nome": "Rafael Gomes",
+        "cliente_cpf": "177.777.868-90",
+        "valor_bruto": "R$ 5.000,00",
+        "desagio": "30%",
+        "status": "Em andamento",
+        "data_compra": "2025-09-20",
+        "atualizado_em": "2025-09-20 10:00:00"
+      }
+    }
+  ]
 }
