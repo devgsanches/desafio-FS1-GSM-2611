@@ -237,3 +237,13 @@ SELECT reltuples::bigint FROM pg_class WHERE relname = 'comunicacao';
 ```
 
 ## P7 — Dados sensíveis e IA ·  até 150 palavras
+
+Colar o log cru numa IA pública é um vazamento. A chave privada permite assinar em nome do advogado, o JWT permite roubar a sessão e CPF/OAB/nome são dados pessoais (LGPD). O erro que imprime chave privada na mensagem já é um bug de segurança.
+
+**Agora:**
+1. Não colar nada. Tratar o log como material sensível.
+2. Se a chave circulou fora do ambiente, revogar e reemitir o certificado e invalidar as sessões (rotacionar o segredo do JWT).
+3. Corrigir o logging para nunca imprimir chave ou token.
+4. Só então depurar.
+
+**Não usaria IA** com segredos (chaves, tokens, senhas) e nem com dados pessoais.
