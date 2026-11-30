@@ -186,14 +186,22 @@ main().catch((e) => {
 
 Bom dia! Desde cerca das 8h, parte dos clientes não consegue ver a lista de comunicações. Pode orientá-los a tentarem de novo em alguns minutos. Nova atualização em 15 minutos.
 
-## P4 — Code review do PR #142 · 
-
+## P4 — Code review do PR #142
+ 
 | #   | Arquivo:linha | Severidade | Comentário |
 | --- | ------------- | ---------- | ---------- |
-
-**Decisão:** <!-- aprovar / pedir mudanças -->
-
+| 1 | `clientes-comunicacoes.service.ts:13` | **Bloqueante** | SQL injection: `$queryRawUnsafe` com `cpf` interpolado (`any`, vem da query string). Usar o `findMany` com `destinatarios: { some: { cpf } }`, como em `listarPorPeriodo`. |
+| 2 | `clientes-comunicacoes.controller.ts:7` | **Bloqueante** | Sem `@UseGuards(JwtAuthGuard)`: qualquer um consulta comunicações por CPF. Adicionar guard (+ papel CS) e teste de 401. |
+| 3 | `clientes-comunicacoes.controller.ts:16` | **Bloqueante** | Log grava CPF e `req.headers` (token/cookies). Remover; se precisar de auditoria, logar id do usuário + CPF mascarado. |
+| 4 | `clientes-comunicacoes.service.ts:24-26` | Importante | `catch { return [] }` transforma falha em "sem comunicações" (falso negativo). Remover o try/catch e deixar o Nest devolver 500. |
+| 5 | `clientes-comunicacoes.controller.ts:15,22-25` | Importante | `cpf: any` e datas sem validação: CPF com máscara retorna vazio, data inválida dá 500, `dataFim` exclui o último dia. DTO com class-validator, CPF só dígitos, fim inclusivo. |
+| 6 | `schema.prisma:17` | Importante | Sem índice, sem migration, e nada preenche `cpf`: o histórico retorna `[]`. Migration com `@@index([cpf])` e definir ingestão/backfill.
+| 7 | `clientes-comunicacoes.service.ts:40` | Importante | `take: 100` trunca o relatório mensal sem aviso. Paginar e devolver `total`. |
+ 
+**Decisão:** **Pedir mudanças.** Itens 1–3 bloqueiam o merge (dados e credenciais expostos).
+ 
 **Feedback para quem abriu o PR (2–3 linhas):**
+Escopo bem desenhado, e o `listarPorPeriodo` com Prisma é a direção certa. Uma boa prática: inclua testes (401, CPF malicioso, erro ≠ vazio). `@ApiTags` sozinho não documenta nada no Swagger.
 
 ## P5 — Integração externa instável ·  até 150 palavras
 
