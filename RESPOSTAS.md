@@ -122,24 +122,69 @@ main().catch((e) => {
 3. **`ack` só depois de gravar** (já é assim hoje).
    **Trade-offs:** o `CREATE UNIQUE INDEX` falha se ainda houver duplicatas, por isso a limpeza vem antes. Se outras tabelas apontam para as linhas apagadas, reapontar antes. O `createMany` não aceita relações aninhadas: se o `mapearComunicacao` aninhar alguma, usar `create` e tratar o erro `P2002`.
 
-## P3 — Kubernetes · 
+## P3 — Kubernetes
 
-### (a) Cadeia de causas · até 8 linhas
+### (a) Cadeia de causas
+
+1. O PR #311 criou um cache em memória sem limite nem expiração. No fim de semana, com pouco acesso, passou despercebido, mas estourou no pico de segunda às 08h.
+2. O container tem 256Mi, mas o Node está configurado com heap de 1Gi (`--max-old-space-size=1024`). Ele não limpa a memória a tempo e o pod morre por `OOMKilled`.
+3. Com GC pesado e pods reiniciando, a CPU sobe e o HPA (que olha só CPU) escala de 3 para 10 pods.
+4. Cada pod abre até 20 conexões: 10 pods dão 200, e o Postgres só tinha ~75 livres. Resultado: `too many clients`.
+5. O `/health` faz `SELECT 1` com timeout de 1s. Sem conexão, falha, e a liveness reinicia pods saudáveis, o que piora tudo.
+6. Resultado: muitas requisições falhando com 502/504 e nenhum alerta. Quem percebeu foi o suporte, cerca de 80 min depois. A imagem :latest, que impede um rollback simples (o ideal é versionar pelo hash do commit), e a senha do banco em texto puro no manifest.
 
 ### (b) 3 ações agora, em ordem
 
-1.
-2.
-3.
+1. **Segurar o banco:** travar o HPA em 3 réplicas (`kubectl patch hpa`, min=max=3). Ficam 3×20 + 25 = 85 conexões, abaixo das 100, e o Postgres volta em ~1 min. O custo é ter menos capacidade por alguns minutos.
+2. **Voltar o código:** o `kubectl rollout undo` não resolve, porque a tag `:latest` é a mesma. Apontar o deployment para a imagem anterior à sexta 18:40 (pelo digest). Isso elimina o vazamento, ao custo de perder por ora a listagem mais rápida do PR #311.
+3. **Conferir e avisar:** ver se os 5xx sumiram, se os pods estão `Ready` e se as conexões normalizaram. Com tudo ok, avisar o CS e só depois liberar o HPA com os manifests corrigidos.
 
 ### (c) Mudanças nos manifests
 
-```yaml
+```diff
+# deployment.yaml
+-          image: registry.exemplo.com/comunicacoes/api:latest
+-          imagePullPolicy: Always
++          image: registry.exemplo.com/comunicacoes/api:<sha-do-commit>
++          imagePullPolicy: IfNotPresent
+-            - name: DATABASE_URL
+-              value: "postgresql://app:S3nh4Forte!@...?connection_limit=20"
++            - name: DATABASE_URL            # secret, com connection_limit=5
++              valueFrom:
++                secretKeyRef: { name: api-db, key: url }
+-              value: "--max-old-space-size=1024"
++              value: "--max-old-space-size=384"
+-              memory: 256Mi                 # requests e limits
++              memory: 512Mi
+-              path: /health                 # liveness
++              path: /livez                  # não toca no banco
+-            timeoutSeconds: 1               # liveness e readiness
++            timeoutSeconds: 3
+
+# hpa.yaml
+-  maxReplicas: 10
++  maxReplicas: 8
+-          averageUtilization: 60
++          averageUtilization: 70
 ```
+
+**Trade-offs:**
+- Conexões: 8 × 5 + 25 = 65 < 100, com folga para rollout. Se o pico pedir mais, PgBouncer, não subir o teto.
+- Liveness sem banco; a readiness continua checando o banco (tira o pod do tráfego sem reiniciar). Exige criar o `/livez`.
+- Antes de reintroduzir o cache: limite de tamanho + TTL. E rotacionar a senha, que está no repositório.
 
 ### (d) Por que homolog não pegou, e o que muda no processo
 
-### (e) Mensagem para o CS · até 5 linhas, sem jargão
+1 réplica (sem HPA, sem multiplicação de conexões), 2 mil registros (vazamento invisível) e sem teste de carga. Homolog não parecia com produção em nada que importava.
+
+**O que mudar:**
+1. Alertas de `OOMKilled`, 5xx > 5% e conexões do Postgres > 80%. Hoje quem detecta é o cliente.
+2. Homolog com a topologia da produção (réplicas, HPA, limites, `max_connections`) e teste de carga com base realista, olhando a curva de memória.
+3. Imagem com tag imutável e rollout gradual (canário), para ter rollback de verdade.
+
+### (e) Mensagem para o CS
+
+Bom dia! Desde cerca das 8h, parte dos clientes não consegue ver a lista de comunicações. Pode orientá-los a tentarem de novo em alguns minutos. Nova atualização em 15 minutos.
 
 ## P4 — Code review do PR #142 · 
 
